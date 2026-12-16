@@ -277,7 +277,7 @@ docker compose down -v
 docker compose up -d --build
 ```
 
-### 4.4 Dépannage
+### 4.4 Dépannage +>>>>>> modifier le readme
 
 | Problème                              | Commande / solution                                                             |
 | ------------------------------------- | ------------------------------------------------------------------------------- |

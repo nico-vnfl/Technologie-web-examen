@@ -4,7 +4,7 @@ import type { ReactNode } from "react";
 
 type bookEntryProps = {
   title: string;
-  author: String;
+  author: string;
   children?: ReactNode; // ce qu'on met entre <bookEntry> et </bookEntry>
 };
 
