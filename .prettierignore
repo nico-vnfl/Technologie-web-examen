@@ -1,0 +1,5 @@
+# fichiers générés : pas formatés par Prettier
+node_modules
+.next
+drizzle
+package-lock.json

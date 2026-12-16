@@ -1,5 +1,5 @@
 // authentification : inscription, connexion, utilisateur connecté, déconnexion
-// pas besoin de modifier à l'exam (sauf si on demande d'autres champs pour l'inscription)
+// EXAM: supprimer (avec app/login, app/register et usersTable) si l'énoncé ne demande pas d'auth
 
 "use server";
 

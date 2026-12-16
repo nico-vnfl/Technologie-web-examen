@@ -5,7 +5,7 @@ import { login } from "@/app/lib/auth";
 
 export default function LoginPage() {
   return (
-    <main className="mx-auto w-full max-w-md p-4">
+    <section className="mx-auto w-full max-w-md p-4">
       <h1 className="mb-6 text-3xl font-bold">Connexion</h1>
 
       {/* action={login} : à l'envoi, la fonction serveur reçoit le FormData */}
@@ -26,6 +26,6 @@ export default function LoginPage() {
         />
         <Button type="submit">Se connecter</Button>
       </form>
-    </main>
+    </section>
   );
 }

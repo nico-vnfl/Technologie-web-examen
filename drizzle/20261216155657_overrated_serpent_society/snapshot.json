@@ -2,7 +2,7 @@
   "type": "base",
   "version": "9",
   "dialect": "postgres",
-  "id": "c92f2d84-59ef-4165-863e-53c0eef8d1f9",
+  "id": "f5104436-6046-4f0c-aa21-9ac9e376b9de",
   "prevIds": [
     "00000000-0000-0000-0000-000000000000"
   ],
@@ -64,13 +64,22 @@
       "schema": "public",
       "table": "articles",
       "name": "id",
-      "type": "uuid",
+      "type": "integer",
       "typeSchema": null,
       "notNull": true,
       "dimensions": 0,
-      "default": "gen_random_uuid()",
+      "default": null,
       "generated": null,
-      "identity": null,
+      "identity": {
+        "type": "always",
+        "name": "articles_id_seq",
+        "increment": "1",
+        "startWith": "1",
+        "minValue": "1",
+        "maxValue": "2147483647",
+        "cache": 1,
+        "cycle": false
+      },
       "entityType": "columns"
     },
     {
@@ -102,12 +111,12 @@
     {
       "schema": "public",
       "table": "articles",
-      "name": "done",
-      "type": "boolean",
+      "name": "createdAt",
+      "type": "timestamp",
       "typeSchema": null,
       "notNull": true,
       "dimensions": 0,
-      "default": "false",
+      "default": "now()",
       "generated": null,
       "identity": null,
       "entityType": "columns"
@@ -116,13 +125,22 @@
       "schema": "public",
       "table": "users",
       "name": "id",
-      "type": "uuid",
+      "type": "integer",
       "typeSchema": null,
       "notNull": true,
       "dimensions": 0,
-      "default": "gen_random_uuid()",
+      "default": null,
       "generated": null,
-      "identity": null,
+      "identity": {
+        "type": "always",
+        "name": "users_id_seq",
+        "increment": "1",
+        "startWith": "1",
+        "minValue": "1",
+        "maxValue": "2147483647",
+        "cache": 1,
+        "cycle": false
+      },
       "entityType": "columns"
     },
     {

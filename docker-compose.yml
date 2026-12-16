@@ -1,0 +1,41 @@
+# docker compose up --build  -> lance la DB + l'app (Next) ; les migrations drizzle/ sont appliquées au démarrage de l'app
+# repris du docker-compose.yml de demo-app (prof), avec les ports limités à 127.0.0.1
+# les valeurs ${...} viennent du .env (cp .env.example .env)
+# en dev sur le PC (npm run dev) : docker compose up -d db   -> lance seulement la DB
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-app}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?mettre POSTGRES_PASSWORD dans le .env}
+      POSTGRES_DB: ${POSTGRES_DB:-appdb}
+    ports:
+      - "127.0.0.1:5432:5432" # JAMAIS "5432:5432" (= ouvert sur toutes les interfaces -> échec immédiat)
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test:
+        [
+          "CMD-SHELL",
+          "pg_isready -U ${POSTGRES_USER:-app} -d ${POSTGRES_DB:-appdb}",
+        ]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  app:
+    build: .
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy # attend que la DB soit prête
+    environment:
+      # "db" = nom du service ci-dessus. PAS localhost : dans un conteneur, localhost = le conteneur lui-même
+      DATABASE_URL: postgresql://${POSTGRES_USER:-app}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB:-appdb}
+      SECRET: ${SECRET:-}
+    ports:
+      - "127.0.0.1:3000:3000" # sur la VM, Apache (443) renvoie vers ici
+
+volumes:
+  pgdata:

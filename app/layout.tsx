@@ -15,7 +15,7 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
-// EXAM: titre de l'onglet du navigateur -> mettre le nom du site de l'énoncé
+// EXAM: nom du site de l'énoncé (titre de l'onglet)
 export const metadata: Metadata = {
   title: "Gabarit examen",
   description: "Gabarit examen",
@@ -29,9 +29,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     >
       {/* flex-col + flex-1 => le footer reste en bas même si la page est vide */}
       <body className="flex min-h-screen flex-col bg-white text-slate-900 dark:bg-slate-950 dark:text-slate-100">
-        <Navbar />
+        <header>
+          <Navbar />
+        </header>
 
-        <div className="flex-1">{children}</div>
+        {/* le seul <main> du site : les pages utilisent <section> ou <article> */}
+        <main className="flex-1">{children}</main>
 
         <Footer />
       </body>

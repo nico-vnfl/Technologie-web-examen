@@ -17,7 +17,7 @@ export default async function RegisterPage(props: PageProps<"/register">) {
   };
 
   return (
-    <main className="mx-auto w-full max-w-md p-4">
+    <section className="mx-auto w-full max-w-md p-4">
       <h1 className="mb-6 text-3xl font-bold">Inscription</h1>
 
       {typeof error === "string" && messages[error] && (
@@ -49,6 +49,6 @@ export default async function RegisterPage(props: PageProps<"/register">) {
       <Link href="/login" className="mt-4 inline-block underline">
         Déjà inscrit ? Se connecter
       </Link>
-    </main>
+    </section>
   );
 }

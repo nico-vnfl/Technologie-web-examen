@@ -50,7 +50,7 @@ APP_PORT=3000
 
 ## 3. Authentification sur GHCR (Phase 1 — Pull manuel)
 
-Si votre package GHCR est **privé**, créez un *Personal Access Token (classic)* sur GitHub avec le seul droit `read:packages`, puis connectez la VM une seule fois :
+Si votre package GHCR est **privé**, créez un _Personal Access Token (classic)_ sur GitHub avec le seul droit `read:packages`, puis connectez la VM une seule fois :
 
 ```bash
 echo "$GHCR_PAT" | docker login ghcr.io -u <votre-user-github> --password-stdin
@@ -87,12 +87,12 @@ chmod 600 /home/deploy/.ssh/authorized_keys
 
 Dans **Settings → Secrets and variables → Actions → New repository secret**, créez :
 
-| Secret | Exemple |
-| :--- | :--- |
-| `VM_HOST` | `203.0.113.42` ou `vm-etudiant.ecam.be` |
-| `VM_USER` | `deploy` |
-| `VM_SSH_KEY` | Contenu complet de la clé privée `gha_deploy` |
-| `VM_SSH_PORT` | `22` (optionnel) |
-| `VM_APP_DIR` | `/opt/ecam-demo` |
+| Secret        | Exemple                                       |
+| :------------ | :-------------------------------------------- |
+| `VM_HOST`     | `203.0.113.42` ou `vm-etudiant.ecam.be`       |
+| `VM_USER`     | `deploy`                                      |
+| `VM_SSH_KEY`  | Contenu complet de la clé privée `gha_deploy` |
+| `VM_SSH_PORT` | `22` (optionnel)                              |
+| `VM_APP_DIR`  | `/opt/ecam-demo`                              |
 
 Activez enfin le déclencheur `push` dans `.github/workflows/02-ci-cd-ssh.yml` et poussez un commit sur `main` !

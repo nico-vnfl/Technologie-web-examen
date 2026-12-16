@@ -31,7 +31,7 @@ async function runMigrations() {
     } catch (err) {
       await pool.end().catch(() => {});
       console.warn(
-        `[migrate] Attempt ${attempt}/${MAX_RETRIES} failed: ${err.message}`
+        `[migrate] Attempt ${attempt}/${MAX_RETRIES} failed: ${err.message}`,
       );
       if (attempt === MAX_RETRIES) {
         throw err;

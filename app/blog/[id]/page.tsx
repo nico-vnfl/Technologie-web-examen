@@ -1,13 +1,14 @@
-// DÉTAIL d'un article "/blog/<id>" ([id] = partie variable de l'URL)
-// EXAM: afficher les nouvelles colonnes ici (ex: <p>{article.price} €</p>)
+// "/blog/<id>" : fiche complète + lien Modifier + bouton Supprimer
+// EXAM: afficher toutes les colonnes demandées
 import Link from "next/link";
 import ArticleEntry from "@/app/components/ArticleEntry";
-import { getArticle } from "@/app/lib/blog";
+import Button from "@/app/components/Button";
+import { deleteArticle, getArticle } from "@/app/lib/blog";
 
 export const instant = false; // obligatoire car on lit params
 
 export default async function ArticlePage(props: PageProps<"/blog/[id]">) {
-  const { id } = await props.params; // l'id vient de l'URL
+  const id = Number((await props.params).id); // l'id vient de l'URL (texte -> nombre)
   const article = await getArticle(id);
 
   if (!article) {
@@ -16,17 +17,30 @@ export default async function ArticlePage(props: PageProps<"/blog/[id]">) {
 
   return (
     <section className="mx-auto w-full max-w-4xl p-4">
+      <h1 className="mb-4 text-3xl font-bold">Détail de l’article</h1>
+
       <ArticleEntry title={article.title}>
-        <p className="mt-3 whitespace-pre-wrap">{article.content}</p>
-        <p className="mt-3">{article.done ? "Terminé" : "Pas terminé"}</p>
+        <p className="text-sm text-slate-500">
+          Ajouté le {article.createdAt.toLocaleDateString("fr-BE")}
+        </p>
+        <p className="mt-3 whitespace-pre-wrap wrap-break-word">
+          {article.content}
+        </p>
       </ArticleEntry>
 
-      <Link
-        href={"/blog/edit/" + id}
-        className="mt-4 inline-block rounded border bg-blue-900 px-4 py-2 text-white hover:bg-gray-800"
-      >
-        Modifier
-      </Link>
+      <div className="mt-4 flex gap-2">
+        {/* Link pour naviguer (pas de <button> dans un lien) */}
+        <Link
+          href={"/blog/" + article.id + "/edit"}
+          className="inline-block rounded border bg-blue-900 px-4 py-2 text-white hover:bg-gray-800"
+        >
+          Modifier
+        </Link>
+        {/* .bind(null, id) : donne l'id à deleteArticle ; <form> => POST, jamais un lien (GET) */}
+        <form action={deleteArticle.bind(null, article.id)}>
+          <Button type="submit">Supprimer</Button>
+        </form>
+      </div>
     </section>
   );
 }
