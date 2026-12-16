@@ -17,8 +17,8 @@ const geistMono = Geist_Mono({
 
 // EXAM: nom du site de l'énoncé (titre de l'onglet)
 export const metadata: Metadata = {
-  title: "Gabarit examen",
-  description: "Gabarit examen",
+  title: "Gabarit examen 2",
+  description: "Gabarit examen 2",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

@@ -2,7 +2,7 @@
   "type": "base",
   "version": "9",
   "dialect": "postgres",
-  "id": "f5104436-6046-4f0c-aa21-9ac9e376b9de",
+  "id": "bc319011-1876-4779-9e9d-e79dc16fd056",
   "prevIds": [
     "00000000-0000-0000-0000-000000000000"
   ],
@@ -12,15 +12,15 @@
       "statementTarget": [
         "table",
         "public",
-        "articles"
+        "livres"
       ],
       "writes": [
-        "s|tbl|public.articles",
-        "n|tbl|public.articles",
-        "e|tbl|public.articles",
-        "n|rel|public.articles",
-        "n|type|public.articles",
-        "n|rel|public.articles_pkey"
+        "s|tbl|public.livres",
+        "n|tbl|public.livres",
+        "e|tbl|public.livres",
+        "n|rel|public.livres",
+        "n|type|public.livres",
+        "n|rel|public.livres_pkey"
       ],
       "reads": [
         "n|sch|public"
@@ -50,7 +50,7 @@
   "ddl": [
     {
       "schema": "public",
-      "name": "articles",
+      "name": "livres",
       "isRlsEnabled": false,
       "entityType": "tables"
     },
@@ -62,7 +62,7 @@
     },
     {
       "schema": "public",
-      "table": "articles",
+      "table": "livres",
       "name": "id",
       "type": "integer",
       "typeSchema": null,
@@ -72,7 +72,7 @@
       "generated": null,
       "identity": {
         "type": "always",
-        "name": "articles_id_seq",
+        "name": "livres_id_seq",
         "increment": "1",
         "startWith": "1",
         "minValue": "1",
@@ -84,7 +84,7 @@
     },
     {
       "schema": "public",
-      "table": "articles",
+      "table": "livres",
       "name": "title",
       "type": "text",
       "typeSchema": null,
@@ -97,8 +97,8 @@
     },
     {
       "schema": "public",
-      "table": "articles",
-      "name": "content",
+      "table": "livres",
+      "name": "author",
       "type": "text",
       "typeSchema": null,
       "notNull": true,
@@ -110,7 +110,20 @@
     },
     {
       "schema": "public",
-      "table": "articles",
+      "table": "livres",
+      "name": "summary",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "livres",
       "name": "createdAt",
       "type": "timestamp",
       "typeSchema": null,
@@ -171,8 +184,8 @@
     },
     {
       "schema": "public",
-      "table": "articles",
-      "name": "articles_pkey",
+      "table": "livres",
+      "name": "livres_pkey",
       "columns": [
         "id"
       ],

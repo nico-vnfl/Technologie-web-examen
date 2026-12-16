@@ -14,9 +14,10 @@ export const usersTable = pgTable("users", {
   password: text().notNull(), // hash bcrypt, jamais le mot de passe en clair
 });
 
-export const articlesTable = pgTable("articles", {
+export const booksTable = pgTable("livres", {
   id: integer().primaryKey().generatedAlwaysAsIdentity(), // entier auto-incrémenté
   title: text().notNull(),
-  content: text().notNull(),
+  author: text().notNull(),
+  summary: text().notNull(),
   createdAt: timestamp().defaultNow().notNull(), // rempli automatiquement à la création
 });

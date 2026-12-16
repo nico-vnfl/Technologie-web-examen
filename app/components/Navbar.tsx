@@ -12,8 +12,8 @@ export default function Navbar() {
           </Link>
         </li>
         <li>
-          <Link href="/blog/new" className="hover:text-gray-400">
-            Nouvel article
+          <Link href="/bibliotheque/new" className="hover:text-gray-400">
+            Nouveau livre
           </Link>
         </li>
         <li>

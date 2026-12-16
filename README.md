@@ -33,7 +33,7 @@ npm run dev
 
 ---
 
-## 1. Les fichiers
+## 1. Les fichiers => faire l'étape 4 avant pour avoir le review
 
 | Ne pas toucher                                                                     | Rôle                                   |
 | ---------------------------------------------------------------------------------- | -------------------------------------- |
