@@ -15,10 +15,9 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
-// EXAM: nom du site de l'énoncé (titre de l'onglet)
 export const metadata: Metadata = {
-  title: "Gabarit examen 2",
-  description: "Gabarit examen 2",
+  title: "Petites annonces",
+  description: "Petites annonces pour les étudiants (examen)",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
